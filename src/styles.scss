@@ -1,0 +1,69 @@
+// Angular Concept: Global application styles
+@use './app/styles/theme.scss' as *;
+
+// Main content area
+main {
+  min-height: calc(100vh - 60px);
+}
+
+// Responsive grid utility
+.grid {
+  display: grid;
+  gap: var(--spacing-md);
+
+  &.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  &.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+// Flexbox utilities
+.flex {
+  display: flex;
+
+  &.center {
+    justify-content: center;
+    align-items: center;
+  }
+
+  &.space-between {
+    justify-content: space-between;
+  }
+
+  &.column {
+    flex-direction: column;
+  }
+}
+
+// Animation keyframes
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 300ms ease-in-out;
+}
+
+.slide-in-up {
+  animation: slideInUp 300ms ease-in-out;
+}
+
